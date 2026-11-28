@@ -7,7 +7,7 @@ permalink: /publication/
   <h2> <span style="color:#232D4B;">Towards <span style="color:#E57200;">Human-Like</span> Mobility and Autonomy for Robots in the Real World</span></h2> 
 </center>
 <br>
-<center><p>Human-like autonomy for me means three things: the robot should be able to generalize in open worlds, they should be able to reason about human intent, and they should be agile in underactuated regimes. My current work focuses on human-like autonomy for multi-robot and human-robot systems.</p></center>
+<center><p><i>CRΔL does <b>NOT</b> use LLMs or AI to write OR edit text, OR to prepare ideas, hypotheses, and conclusions.</i></p></center>
 
 {% include research-nav.html label="Browse by research area" %}
 
