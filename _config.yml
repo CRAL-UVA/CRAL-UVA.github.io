@@ -24,9 +24,8 @@ highlighter:        rouge
 nav:
   # - name:           "home"
     # href:           "/"
-  # - name:           "Research"
-    # href:           "/research"
   - name:           "research"
+    href:           "/research"
     items:
       - name:       "social mini-games"
         href:       "/social-mini-games"

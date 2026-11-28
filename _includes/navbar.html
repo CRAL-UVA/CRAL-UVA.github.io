@@ -19,8 +19,13 @@
                   {% for nav in site.nav %}
                     {% if nav.items %}
                       <li class="dropdown">
+                        {% if nav.href %}
+                        <a class="name dropdown-toggle" href="{{ nav.href }}"
+                           aria-haspopup="true">{{ nav.name }}<span class="caret"></span></a>
+                        {% else %}
                         <a class="name dropdown-toggle" role="button" tabindex="0"
                            aria-haspopup="true">{{ nav.name }}<span class="caret"></span></a>
+                        {% endif %}
                         <ul class="dropdown-menu">
                           {% for item in nav.items %}
                           <li><a href="{{ item.href }}">{{ item.name }}</a></li>

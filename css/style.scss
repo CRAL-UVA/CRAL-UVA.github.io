@@ -583,8 +583,10 @@ $nav-collapse: 767px;   // below this the links become the hamburger
 }
 
 // --------------------------------------------------------- research menu ---
-// Bootstrap's dropdowns are click-driven; this one opens on hover. :focus-within
-// keeps it reachable by keyboard, since the toggle carries no href.
+// Bootstrap's dropdowns are click-driven; this one opens on hover, and
+// :focus-within keeps it reachable by keyboard. A group with an href in
+// _config.yml renders its toggle as a real link to its landing page, so
+// clicking (or tapping, where there is no hover) goes there.
 // Order matters below: shared look first, then the desktop panel, then the
 // collapsed overrides last so they win at equal specificity.
 
@@ -783,6 +785,10 @@ $nav-collapse: 767px;   // below this the links become the hamburger
       grid-template-columns: 1fr 1fr;
     }
   }
+
+  // Modifier for .rl-open: same cards, no 01 / 02 counters. Must stay after
+  // .rl-open, since both selectors land on the same element at equal weight.
+  .rl-open-bare > li::before { content: none; }
 
   .rl-trivia-row {
     display: grid;
@@ -1234,4 +1240,129 @@ $nav-collapse: 767px;   // below this the links become the hamburger
     outline: 2px solid rgba(229, 114, 0, 0.6);
     outline-offset: 2px;
   }
+}
+
+// -------------------------------------------------------- project cards ---
+// Each project: its title, then its simulation and real-world clips side by
+// side, then a couple of sentences and its links. Used on the research pages
+// for work with no public paper link yet.
+
+.rl-projects { margin-top: 1.5rem; }
+
+.rl-proj + .rl-proj { margin-top: 2.8rem; }
+
+// The sim / real pair sits side by side inside the text column. The files stay
+// full 1080p; the browser just draws them smaller. Below 46rem the two stack
+// at column width.
+.rl-split {
+  display: grid;
+  gap: 1rem;
+  margin: 0.9rem 0 0.2rem;
+
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  figcaption {
+    margin-bottom: 0.4rem;
+    font-family: "Open Sans", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #E57200;
+  }
+
+  @media (min-width: 46rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rl-proj > p {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+
+.rl-proj-video {
+  display: block;
+  width: 100%;
+  height: auto;          // otherwise the height attribute pins the box tall and letterboxes the clip
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(35, 45, 75, 0.14);
+  border-radius: 7px;
+  background: #f4f7fb;
+}
+
+.rl-proj-name {
+  display: inline;
+  margin: 0;
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #232D4B;
+}
+
+// same treatment as the venue on a paper in .rl-papers
+.rl-proj-venue {
+  margin-left: 0.45rem;
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #515151;
+  white-space: nowrap;
+}
+
+// Project links. A live one is <a class="rl-btn" href="...">; until then it is
+// <span class="rl-btn rl-btn-soon"> with a "coming soon" tag, so putting the
+// link in later is a one-tag change.
+.rl-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.rl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.95em;
+  border: 1px solid rgba(35, 45, 75, 0.22);
+  border-radius: 999px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: #232D4B;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+
+  .fa { font-size: 1.15em; }
+}
+
+a.rl-btn:hover,
+a.rl-btn:focus {
+  border-color: #E57200;
+  background: #fdf4ec;
+  color: #E57200;
+  text-decoration: none;
+}
+
+.rl-btn-soon {
+  border-style: dashed;
+  color: #8a91a3;
+  cursor: default;
+}
+
+.rl-btn-tag {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #E57200;
 }
