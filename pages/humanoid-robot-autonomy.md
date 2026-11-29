@@ -94,38 +94,5 @@ description: Research at CRΔL on humanoid robot autonomy.
 
 {% include research-nav.html label="More research at CRΔL" %}
 
-<script>
-// The project clips are full 1080p, so they load and play only while on screen:
-// nothing downloads until someone scrolls to them, and nothing decodes after
-// they scroll away. A clip someone paused stays paused. With reduced motion
-// set, they keep their poster and wait for the play button.
-(function () {
-  var clips = document.querySelectorAll('.rl-proj-video');
-  if (!clips.length || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) {
-        if (v.dataset.userPaused) return;
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      } else if (!v.paused) {
-        v.dataset.autoPaused = '1';
-        v.pause();
-      }
-    });
-  }, { threshold: 0.35 });
-
-  Array.prototype.forEach.call(clips, function (v) {
-    v.addEventListener('pause', function () {
-      if (v.dataset.autoPaused) delete v.dataset.autoPaused;
-      else v.dataset.userPaused = '1';
-    });
-    v.addEventListener('play', function () { delete v.dataset.userPaused; });
-    seen.observe(v);
-  });
-})();
-</script>
+{% include project-clips.html %}
 

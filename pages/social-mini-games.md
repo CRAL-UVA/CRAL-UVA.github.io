@@ -108,6 +108,7 @@ description: Research at CRÎ”L on multi-robot navigation in social mini-games â€
 <!-- <p class="rl-figcaption">The three method layers all rest on the shared definitions, benchmarks, and code at the base.</p> -->
 </nav>
 </div>
+</div>
 
 <div class="rl-section" id="ai">
 <span class="rl-kicker">01</span>
@@ -115,12 +116,68 @@ description: Research at CRÎ”L on multi-robot navigation in social mini-games â€
 <!-- <p>Safety and ordering are still not enough. The right answer in a hallway depends on things a controller cannot observe: who is carrying something heavy, who is on a deadline, who has the harder time stopping and starting again. That information is semantic, and it is exactly what large vision and language models are good at supplying.</p> -->
 <!-- <p>Our position is that these models should inform the controller, not replace it. The guarantee keeps coming from the barrier function or the game; the model only supplies the context that sets its parameters.</p> -->
 
+<div class="rl-projects">
+  <article class="rl-proj">
+    <h4 class="rl-proj-name">Vision-Language-Guided Right of Way for Decentralized Multi-Robot Navigation in Semantic Social Mini-Games</h4>
+    <span class="rl-proj-venue">Under Review</span>
+
+    <div class="rl-split">
+      <figure>
+        <figcaption>Two robots</figcaption>
+        <video class="rl-proj-video" src="{{ '/media/semsmg-2robots.mp4' | relative_url }}"
+               poster="{{ '/media/semsmg-2robots-poster.jpg' | relative_url }}"
+               width="1280" height="720" controls loop muted playsinline preload="none"
+               aria-label="Top-down view of a delivery robot and an emergency robot meeting at an intersection, beside each robot&rsquo;s live camera view of the other. The delivery robot yields and the emergency robot crosses first."></video>
+      </figure>
+      <figure>
+        <figcaption>Three robots</figcaption>
+        <video class="rl-proj-video" src="{{ '/media/semsmg-3robots.mp4' | relative_url }}"
+               poster="{{ '/media/semsmg-3robots-poster.jpg' | relative_url }}"
+               width="1280" height="720" controls loop muted playsinline preload="none"
+               aria-label="Top-down view of two delivery robots and an emergency robot meeting where three corridors cross, beside each robot&rsquo;s live camera views. Both delivery robots yield and the emergency robot crosses first."></video>
+      </figure>
+    </div>
+
+    <p>Each robot runs a vision-language model on its own camera view to decide whether to yield to the robot it is about to meet; no tasks, priorities, or images are communicated. That YIELD decision changes only the matching pairwise barrier constraint, so a delivery robot gives way to one with its emergency lights on while every other safety constraint stays active. In Isaac Sim it completes every intersection and doorway configuration with two to four robots, without collisions or deadlocks.</p>
+
+    <div class="rl-btns">
+      <span class="rl-btn rl-btn-soon"><i class="fa fa-github" aria-hidden="true"></i>Code<span class="rl-btn-tag">coming soon</span></span>
+      <span class="rl-btn rl-btn-soon"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint<span class="rl-btn-tag">coming soon</span></span>
+      <span class="rl-btn rl-btn-soon"><i class="fa fa-film" aria-hidden="true"></i>Full video<span class="rl-btn-tag">coming soon</span></span>
+    </div>
+  </article>
+
+  <article class="rl-proj">
+    <h4 class="rl-proj-name">Semantically Adaptive Control Barrier Functions with Vision-Language Models for Real-Time Robot Navigation</h4>
+    <span class="rl-proj-venue">Under Review</span>
+
+    <div class="rl-split">
+      <figure>
+        <figcaption>Static person</figcaption>
+        <video class="rl-proj-video" src="{{ '/media/alphaadj-static.mp4' | relative_url }}"
+               poster="{{ '/media/alphaadj-static-poster.jpg' | relative_url }}"
+               width="620" height="412" style="--clip-ratio: 620 / 412" controls loop muted playsinline preload="none"
+               aria-label="Two paths from start to goal past a standing person. The clearance-only path in orange passes 0.26 m from them; AlphaAdj in blue swings out early and keeps 0.97 m."></video>
+      </figure>
+      <figure>
+        <figcaption>Crossing person</figcaption>
+        <video class="rl-proj-video" src="{{ '/media/alphaadj-crossing.mp4' | relative_url }}"
+               poster="{{ '/media/alphaadj-crossing-poster.jpg' | relative_url }}"
+               width="620" height="412" style="--clip-ratio: 620 / 412" controls loop muted playsinline preload="none"
+               aria-label="Two paths from start to goal around a person crossing the route. The clearance-only path in orange comes within 0.01 m; AlphaAdj in blue keeps 0.24 m."></video>
+      </figure>
+    </div>
+
+    <p>A VLM watches the scene and tunes the barrier function online. The safety certificate still comes from the CBF; the model only decides how conservative to be, and does it fast enough to stay in the control loop. In both clips orange is a clearance-only controller and blue is AlphaAdj, which gives the person an earlier, wider berth.</p>
+
+    <div class="rl-btns">
+      <a class="rl-btn" href="https://arxiv.org/abs/2603.21142"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint</a>
+      <a class="rl-btn" href="https://saferobotnav.github.io/AlphaAdj/"><i class="fa fa-globe" aria-hidden="true"></i>Project page</a>
+    </div>
+  </article>
+</div>
+
 <ul class="rl-papers">
-  <li>
-    <a class="rl-name" href="https://arxiv.org/abs/2603.21142">Dynamic Control Barrier Function Regulation with Vision-Language Models for Safe, Adaptive, and Realtime Visual Navigation</a>
-    <span class="rl-venue">Under Review</span>
-    <p>A VLM watches the scene and tunes the barrier function online. The safety certificate still comes from the CBF; the model only decides how conservative to be, and does it fast enough to stay in the control loop.</p>
-  </li>
   <li>
     <a class="rl-name" href="https://doi.org/10.1109/MRS66243.2025.11357267">GameChat: Multi-LLM Dialogue for Safe, Agile, and Socially Optimal Multi-Agent Navigation in Constrained Environments</a>
     <span class="rl-venue">MRS 2025</span>
@@ -238,6 +295,8 @@ description: Research at CRÎ”L on multi-robot navigation in social mini-games â€
 </div>
 
 {% include research-nav.html label="More research at CRÎ”L" %}
+
+{% include project-clips.html %}
 
 <script>
 // In-page links scroll to their target without leaving the fragment in the URL,

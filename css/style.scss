@@ -1251,6 +1251,9 @@ $nav-collapse: 767px;   // below this the links become the hamburger
 
 .rl-proj + .rl-proj { margin-top: 2.8rem; }
 
+// a section can open with project cards and continue with a plain paper list
+.rl-projects + .rl-papers { margin-top: 2.8rem; }
+
 // The sim / real pair sits side by side inside the text column. The files stay
 // full 1080p; the browser just draws them smaller. Below 46rem the two stack
 // at column width.
@@ -1289,15 +1292,17 @@ $nav-collapse: 767px;   // below this the links become the hamburger
   display: block;
   width: 100%;
   height: auto;          // otherwise the height attribute pins the box tall and letterboxes the clip
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--clip-ratio, 16 / 9);   // a clip of another shape sets --clip-ratio inline
   border: 1px solid rgba(35, 45, 75, 0.14);
   border-radius: 7px;
   background: #f4f7fb;
 }
 
+// The gap before the venue sits on the end of the title, not the start of the
+// venue, so a venue that wraps onto its own line starts flush left.
 .rl-proj-name {
   display: inline;
-  margin: 0;
+  margin: 0 0.45rem 0 0;
   font-family: "Open Sans", "Helvetica Neue", Helvetica, sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
@@ -1307,7 +1312,6 @@ $nav-collapse: 767px;   // below this the links become the hamburger
 
 // same treatment as the venue on a paper in .rl-papers
 .rl-proj-venue {
-  margin-left: 0.45rem;
   font-family: "Open Sans", "Helvetica Neue", Helvetica, sans-serif;
   font-size: 0.56rem;
   letter-spacing: 0.06em;
