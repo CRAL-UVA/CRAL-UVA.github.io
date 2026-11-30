@@ -13,7 +13,7 @@ description: Research at CRΔL on humanoid robot autonomy.
 <p> It's an exciting time to be doing research in generalized autonomy for humanoid robotics. The following are some of the open problems CRΔL is focusing on:</p>
 
 <ol class="rl-open">
-  <li><span class="rl-q">Human-Robot-Environment Co-optimization (HERO).</span> While necessary as a key component, physical AI alone is insufficient for autonomous humanoid robots, particularly when the environment is unstructured, messy, and complex. Going forwards, we will need to co-optimize the robot&rsquo;s environment in parallel with its autonomy.</li>
+  <li><span class="rl-q">Human-Robot-Environment Co-optimization.</span> While necessary as a key component, physical AI alone is insufficient for autonomous humanoid robots, particularly when the environment is unstructured, messy, and complex. Going forwards, we will need to co-optimize the robot&rsquo;s environment in parallel with its autonomy.</li>
 
   <li><span class="rl-q">Generalizable autonomy in open worlds.</span> We're interested in intelligent autonomy that works in messy, unstructured, everyday human environmnets. We're approaching this goal by reducing the sim2real gap in both the policy training as well as in the training environments. More critically, our end goal is to  integrate this intelligence into the control layer.</li>
 
