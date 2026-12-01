@@ -56,7 +56,7 @@ description: Research at CRÎ”L on multi-robot navigation in social mini-games â€
 </div>
 
 <div class="rl-lede" markdown="0">
-<p class="rl-lead">A <a class="rl-term" href="#smg-trivia" title="Where the term comes from"><em>social mini-game</em></a> (SMG) is a short, local interaction in a physically constrained environment in which a few agents (robots and/or humans) compete for a shared space that only one of them can use at a time (e.g. going through doorways, narrow hallways, unsignalized intersections etc.). SMGs exhibit high agency where small actions can significantly change the interaction dynamics, coordination requirements, and potential for deadlocks.</p>
+<p>A <a class="rl-term" href="#smg-trivia" title="Where the term comes from"><em>social mini-game</em></a> (SMG) is a short, local interaction in a physically constrained environment in which a few agents (robots and/or humans) compete for a shared space that only one of them can use at a time (e.g. going through doorways, narrow hallways, unsignalized intersections etc.). SMGs exhibit high agency where small actions can significantly change the interaction dynamics, coordination requirements, and potential for deadlocks.</p>
 
 <p>SMGs can be formalized as a multi-agent variation of a spatially constrained, time-optimal, motion planning problem in which a frequent failure mode is the freezing robot problem in which robots stop moving because every available motion looks unsafe.</p>
 

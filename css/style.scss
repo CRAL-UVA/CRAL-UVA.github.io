@@ -702,14 +702,16 @@ $nav-collapse: 767px;   // below this the links become the hamburger
     font-size: 0.87rem;
     line-height: 1.75;
     color: #2b3450;
+  }
 
-    em {
-      font-style: normal;
-      font-weight: 600;
-      color: #232D4B;
-      box-shadow: inset 0 -0.4em 0 rgba(229, 114, 0, 0.18);
-      transition: box-shadow 200ms ease;
-    }
+  // a highlighted phrase: the key term of a lead, or a term linking to its definition
+  .rl-lead em,
+  .rl-term em {
+    font-style: normal;
+    font-weight: 600;
+    color: #232D4B;
+    box-shadow: inset 0 -0.4em 0 rgba(229, 114, 0, 0.18);
+    transition: box-shadow 200ms ease;
   }
 
   .rl-term {
@@ -734,8 +736,8 @@ $nav-collapse: 767px;   // below this the links become the hamburger
     margin: 1.6rem 0;
     padding: 0.1rem 0 0.1rem 1.15rem;
     border-left: 3px solid #E57200;
-    font-size: 0.87rem;
-    line-height: 1.6;
+    font-size: 0.78rem;    // body size, same as the opening paragraphs on the other research pages
+    line-height: 1.7;
     color: #232D4B;
   }
 
