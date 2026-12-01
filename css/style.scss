@@ -792,6 +792,49 @@ $nav-collapse: 767px;   // below this the links become the hamburger
   // .rl-open, since both selectors land on the same element at equal weight.
   .rl-open-bare > li::before { content: none; }
 
+  // A titled group of .rl-open cards: the title, then a curly brace spanning
+  // the cards under it (research landing page).
+  .rl-hla { margin-top: 1.9rem; }
+
+  .rl-hla-title {
+    margin: 0;
+    font-size: 0.92rem;
+    text-align: center;
+    color: #232D4B;
+    letter-spacing: 0;
+  }
+
+  .rl-brace {
+    display: flex;
+    height: 16px;
+    margin: 0.35rem 0 0;
+
+    svg {
+      display: block;
+      flex: none;
+      height: 16px;
+      overflow: visible;
+    }
+
+    path {
+      fill: none;
+      stroke: #E57200;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .rl-brace-cap { width: 10px; }
+  .rl-brace-tip { width: 20px; }
+  .rl-brace .rl-brace-run { flex: 1 1 0; width: auto; }
+
+  // the brace ends land on the cards' top rules
+  .rl-hla .rl-open > li { padding-top: 0.75rem; }
+
+  // keeps the justified text from stretching the spaces inside a highlighted name
+  .rl-hla .rl-term em { display: inline-block; }
+
   .rl-trivia-row {
     display: grid;
     gap: 1.6rem;
