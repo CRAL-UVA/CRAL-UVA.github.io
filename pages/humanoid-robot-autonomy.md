@@ -86,7 +86,7 @@ description: Research at CRΔL on humanoid robot autonomy.
     <div class="rl-btns">
       <a class="rl-btn" href="https://github.com/vigneshrl/BOLT"><i class="fa fa-github" aria-hidden="true"></i>Code</a>
       <span class="rl-btn rl-btn-soon"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint<span class="rl-btn-tag">coming soon</span></span>
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-film" aria-hidden="true"></i>Full video<span class="rl-btn-tag">coming soon</span></span>
+      <a class="rl-btn" href="https://youtu.be/NSWx2fQFPiY"><i class="fa fa-film" aria-hidden="true"></i>Full video</a>
     </div>
   </article>
 </div>
