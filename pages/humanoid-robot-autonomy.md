@@ -54,9 +54,10 @@ description: Research at CRΔL on humanoid robot autonomy.
     <p>We turn RGB video of a real outdoor scene into a 3D Gaussian Splatting digital twin, with terrain properties read off the splat, and fine-tune a humanoid locomotion policy inside it at test time. In both clips the base policy is on the left and the fine-tuned one on the right, and the simulated scene was never used for fine-tuning. Across policies, embodiments, and environments, fine-tuning raises success rate by 23 percentage points.</p>
 
     <div class="rl-btns">
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-github" aria-hidden="true"></i>Code<span class="rl-btn-tag">coming soon</span></span>
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint<span class="rl-btn-tag">coming soon</span></span>
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-film" aria-hidden="true"></i>Full video<span class="rl-btn-tag">coming soon</span></span>
+      <a class="rl-btn" href="https://aneeshc12.github.io/SplatSlopes/"><i class="fa fa-github" aria-hidden="true"></i>Code</a>
+      <a class="rl-btn" href="https://arxiv.org/abs/2612.03074"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint</a>
+      <a class="rl-btn" href="https://aneeshc12.github.io/SplatSlopes/"><i class="fa fa-globe" aria-hidden="true"></i>Project page</a>
+      <a class="rl-btn" href="https://aneeshc12.github.io/SplatSlopes/#video"><i class="fa fa-film" aria-hidden="true"></i>Full video</a>
     </div>
   </article>
 
