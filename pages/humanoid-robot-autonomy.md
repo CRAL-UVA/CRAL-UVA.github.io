@@ -84,9 +84,9 @@ description: Research at CRΔL on humanoid robot autonomy.
     <p>Retraining a controller makes it more robust, but it cannot give a robot a behavior it never learned &mdash; a heavily retrained walking policy still fails at an overhang. BOLT matches what the robot sees, and what its body can do, against a library of behavior modes, so crouching, crawling, and sidestepping get picked in real time without touching the controller underneath. In both clips it chooses to crawl; the real robot is a Unitree G1.</p>
 
     <div class="rl-btns">
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-github" aria-hidden="true"></i>Code<span class="rl-btn-tag">coming soon</span></span>
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint<span class="rl-btn-tag">coming soon</span></span>
-      <span class="rl-btn rl-btn-soon"><i class="fa fa-film" aria-hidden="true"></i>Full video<span class="rl-btn-tag">coming soon</span></span>
+      <a class="rl-btn" href="https://github.com/vigneshrl/BOLT"><i class="fa fa-github" aria-hidden="true"></i>Code</a>
+      <a class="rl-btn" href="https://arxiv.org/abs/2612.03153"><i class="fa fa-file-text-o" aria-hidden="true"></i>Preprint</a>
+      <a class="rl-btn" href="https://youtu.be/NSWx2fQFPiY"><i class="fa fa-film" aria-hidden="true"></i>Full video</a>
     </div>
   </article>
 </div>
