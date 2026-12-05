@@ -10,7 +10,7 @@ description: Research at CRΔL on multi-robot and human-robot systems, and the t
 </div>
 
 <div class="rl-lede" markdown="0">
-<p class="rl-lead">CRΔL solves problems in multi-robot and human-robot systems. Our goal is to build <em>human-like autonomy</em> (HLA) for these systems in everyday human environments. HLA refers to robots that move around in the world and react to things the way humans do.</p>
+<p class="rl-lead">CRΔL solves problems in multi-robot and human-robot systems. Our goal is to build <em>human-like autonomy</em> for these systems in everyday human environments. Human-like autonomy refers to robots that move around in the world and react to things the way humans do.</p>
 
 <div class="rl-hla">
   <h3 class="rl-hla-title">Human-Like Autonomy</h3>
