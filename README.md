@@ -58,6 +58,18 @@ The publications page is generated from `documents/references.bib` by `js/public
 Add your BibTeX entry to that file and it will appear at `/publication`. The page itself
 lives in `pages/publications.md`.
 
+Entries can go anywhere in the bib file in any order: the page groups them by year,
+newest year first, and inside each year it puts the most recent paper first. It works
+out the date from the entry itself, in this order of preference:
+
+1. a `date` field (`2026-03` or `2026-03-14`) or a `month` field,
+2. the conference the paper appeared at, from the venue table in `js/publications.js`,
+3. the arXiv id, which is `YYMM.NNNNN`, when it falls in the same year as the entry.
+
+Journals name no month, so those entries, and any bare entry, come last within their
+year, ordered by title. Add a `month` field to place one exactly, and add any new
+conference to `VENUE_MONTH` in `js/publications.js`.
+
 ### Add news
 
 News on the front page is the list inside `index.html`. Add a line at the top of that list.

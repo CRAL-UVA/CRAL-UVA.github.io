@@ -240,6 +240,107 @@
     });
   }
 
+  /* ------------------------------ ordering ------------------------------ */
+
+  var MONTHS = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+    jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+  };
+
+  /* The month each venue usually falls in, first match wins. Ordering only:
+     a conference moves by a few weeks from year to year, and that never
+     changes who comes before whom. CVPR is tested before the looser computer
+     vision patterns so it does not read as ICCV. Add a venue here when a new
+     one shows up, or put a month in the bib entry to settle it outright. */
+  var VENUE_MONTH = [
+    [/\bwacv\b|winter conference on applications/i, 1],
+    [/\baaai\b|association for the advancement of artificial/i, 2],
+    [/\biclr\b|learning representations/i, 4],
+    [/\bicra\b|robotics and automation\s*\(|conference on robotics and automation/i, 5],
+    [/\bspaceops\b/i, 5],
+    [/\bcvpr\b|computer vision and pattern recognition/i, 6],
+    [/intelligent vehicles symposium|\biv\s*\)/i, 6],
+    [/sampling theory and applications|\bsampta\b/i, 7],
+    [/\binterspeech\b/i, 9],
+    [/\beccv\b|european conference on computer vision/i, 9],
+    [/\biros\b|intelligent robots and systems/i, 10],
+    [/\biccv\b|international conference on computer vision/i, 10],
+    [/\bitsc\b|intelligent transportation systems\s*\(|conference on intelligent transportation/i, 10],
+    [/conference on multimedia|\bacm\s*mm\b/i, 10],
+    [/computer science in cars/i, 10],
+    [/\bcorl\b|conference on robot learning/i, 11],
+    [/multi-robot and multi-agent systems|\bmrs\b/i, 11],
+    [/\bneurips\b|neural information processing systems/i, 12]
+  ];
+
+  /* A month, and a day when the entry gives one, folded into month * 100 +
+     day so everything sorts on one number. Null means the entry carries no
+     date at all. */
+
+  /* Said outright: a date field (2026-03 or 2026-03-14) or a month field.
+     Either one settles the entry's place and overrides the guesses below. */
+  function statedRank(entry) {
+    var iso = (entry.date || "").match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
+    if (iso) {
+      return parseInt(iso[2], 10) * 100 + (parseInt(iso[3], 10) || 0);
+    }
+
+    var raw = (entry.month || "").trim().toLowerCase();
+    if (/^\d{1,2}$/.test(raw)) {
+      var num = parseInt(raw, 10);
+      return num >= 1 && num <= 12 ? num * 100 : null;
+    }
+    var named = MONTHS[raw.slice(0, 3)];
+    return named ? named * 100 : null;
+  }
+
+  /* When the paper appeared at a conference, that conference dates it. */
+  function venueRank(entry) {
+    var venue = venueString(entry);
+    if (venueIsJunk(venue) || isPreprintVenue(venue)) { return null; }
+
+    for (var i = 0; i < VENUE_MONTH.length; i++) {
+      if (VENUE_MONTH[i][0].test(venue)) { return VENUE_MONTH[i][1] * 100; }
+    }
+    return null;
+  }
+
+  /* An arXiv id is YYMM.NNNNN, so it dates the posting. Trust it only when
+     the posting and the entry share a year: a 2026 paper posted in 2025
+     should not sort as though it came out in 2025. */
+  function arxivRank(entry) {
+    var id = arxivId(entry);
+    var year = parseInt(entry.year, 10);
+    if (!id || !year) { return null; }
+
+    var stamp = id.slice(0, 4);
+    if (parseInt(stamp.slice(0, 2), 10) !== year % 100) { return null; }
+
+    var month = parseInt(stamp.slice(2), 10);
+    return month >= 1 && month <= 12 ? month * 100 : null;
+  }
+
+  function dateRank(entry) {
+    var rank = statedRank(entry);
+    if (rank === null) { rank = venueRank(entry); }
+    if (rank === null) { rank = arxivRank(entry); }
+    return rank;
+  }
+
+  /* Newest first inside a year, reading the date off the entry itself so the
+     bib can be in any order. Journals name no month, and an entry can be
+     bare, so whatever stays undated goes last, by title: that keeps the page
+     stable against a reshuffled bib, where falling back on bib order would
+     not. Give such an entry a month field to place it. */
+  function byRecency(entries) {
+    return entries.slice().sort(function (a, b) {
+      var ra = dateRank(a), rb = dateRank(b);
+      if ((ra === null) !== (rb === null)) { return ra === null ? 1 : -1; }
+      if (ra !== null && ra !== rb) { return rb - ra; }
+      return (a.title || "").localeCompare(b.title || "");
+    });
+  }
+
   /* ------------------------------ rendering ------------------------------ */
 
   function formatAuthors(raw) {
@@ -361,7 +462,9 @@
     });
 
     return '<div class="pub-timeline">\n' +
-      years.map(function (year) { return renderYear(year, groups[year]); }).join("\n") +
+      years.map(function (year) {
+        return renderYear(year, byRecency(groups[year]));
+      }).join("\n") +
       "\n</div>";
   }
 
