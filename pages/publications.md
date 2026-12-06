@@ -27,8 +27,15 @@ permalink: /publication/
   </div>
 </div>
 
+{% comment %}
+  Every file in images/publications is a paper thumbnail, named after the
+  paper's title (see thumbName in js/publications.js). Listing them here lets
+  the script show an image only where one exists.
+{% endcomment %}
 <div id="publicationsList"
-     data-bib="{{ '/documents/references.bib' | relative_url }}?v={{ site.time | date: '%s' }}">
+     data-bib="{{ '/documents/references.bib' | relative_url }}?v={{ site.time | date: '%s' }}"
+     data-thumb-dir="{{ '/images/publications/' | relative_url }}"
+     data-thumbs="{% for file in site.static_files %}{% if file.path contains 'images/publications/' %}{{ file.name }} {% endif %}{% endfor %}">
 </div>
 
 <script src="{{ '/js/publications.js' | relative_url }}"></script>
@@ -244,6 +251,35 @@ permalink: /publication/
               box-shadow 260ms ease;
 }
 
+/* thumbnail on the left, the paper's details on the right */
+.publication-item.has-thumb {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  column-gap: 1.25em;
+  align-items: start;
+}
+
+/* Thumbnails are cut to this 4:3 by scripts/publication_thumbnails.py, from
+   the part of each figure that fills it best, so they run edge to edge.
+   cover keeps an image saved by hand in some other shape filling it too. */
+.pub-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid rgba(var(--navy), 0.1);
+  overflow: hidden;
+}
+
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a.pub-thumb:hover { border-color: rgba(var(--navy), 0.25); }
+
 .publication-item .title {
   font-size: 1.1em;
   font-weight: bold;
@@ -313,6 +349,17 @@ permalink: /publication/
   .pub-year-node { display: none; }
 
   .pub-empty { padding-left: 0; }
+
+  .publication-item.has-thumb {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .publication-item.has-thumb { display: block; }
+
+  .pub-thumb { margin-bottom: 0.8em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

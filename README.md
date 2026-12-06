@@ -70,6 +70,37 @@ Journals name no month, so those entries, and any bare entry, come last within t
 year, ordered by title. Add a `month` field to place one exactly, and add any new
 conference to `VENUE_MONTH` in `js/publications.js`.
 
+An entry can also carry `project`, `code`, and `video` fields; each shows up as a link
+next to the paper's PDF.
+
+#### Thumbnails
+
+Each paper shows a thumbnail on its left, cropped from the paper's Figure 1 and cut to
+the 4:3 panel it sits in. The cut takes the part of the figure that fills the panel
+best, edge to edge: it crops into a photo rather than leave white bands beside it, and
+keeps its edges off text and in the gaps between panels. You don't make these
+by hand: when a push changes `documents/references.bib`, the
+*Publication thumbnails* GitHub Action finds the PDF of every paper that has no
+thumbnail yet (from its arXiv id, its `url` field, an arXiv title search, or Semantic
+Scholar), crops Figure 1, and commits it to `images/publications/`. **Since it pushes a
+commit, run `git pull` before your next push.**
+
+A paper whose PDF isn't online gets no thumbnail, and the page shows it without one.
+The Action's log lists those papers. To fix one, or to replace a crop you don't like:
+
+- Save any image as `images/publications/<name>.webp` (or `.png`/`.jpg`), where `<name>`
+  is the paper's title in lowercase with hyphens, cut at 80 characters, as the existing
+  files show. The Action never overwrites a thumbnail that exists. Save it at 4:3; an
+  image in another shape is shown cropped to 4:3 around its centre.
+- Or crop a different figure, or crop from a PDF you have:
+
+  ```sh
+  pip install pymupdf pillow numpy
+  node scripts/publication_entries.js \
+    | python3 scripts/publication_thumbnails.py --only <part-of-name> --figure 2 --force
+  # add --pdf path/to/paper.pdf to crop from a local PDF
+  ```
+
 ### Add news
 
 News on the front page is the list inside `index.html`. Add a line at the top of that list.

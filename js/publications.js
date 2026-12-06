@@ -3,7 +3,12 @@
  *
  * Fetches a BibTeX file, discards junk entries, deduplicates, derives links,
  * and renders a scrolling year timeline into #publicationsList.
- * The bib URL comes from the data-bib attribute on that element.
+ * The bib URL comes from the data-bib attribute on that element, and the
+ * thumbnails it can show from data-thumbs.
+ *
+ * Under Node it runs nothing and exports the bib pipeline instead, which
+ * scripts/publication_entries.js uses to tell the thumbnail builder which
+ * papers the page shows.
  *
  * Designed so you can dump a raw Google Scholar export straight into the bib
  * without cleaning it by hand. Set CONFIG.logDropped to see, in the browser
@@ -341,6 +346,46 @@
     });
   }
 
+  /* ------------------------------ thumbnails ------------------------------ */
+
+  /* The name a paper's thumbnail goes by in images/publications, before the
+     extension: its normalised title, hyphenated, cut at 80 characters. Titles
+     pick out a paper where Scholar keys do not, since Scholar hands the same
+     key to different papers. scripts/publication_thumbnails.py saves under
+     this name. */
+  function thumbName(entry) {
+    return normTitle(entry.title || "").replace(/ /g, "-")
+      .slice(0, 80).replace(/-+$/, "");
+  }
+
+  /* Thumbnail name to URL, for the files the site actually has. */
+  var thumbs = {};
+
+  function readThumbs(container) {
+    var dir = container.getAttribute("data-thumb-dir") || "";
+    (container.getAttribute("data-thumbs") || "").split(/\s+/)
+      .filter(Boolean)
+      .forEach(function (file) {
+        thumbs[file.replace(/\.[^.]+$/, "")] = dir + file;
+      });
+  }
+
+  /* The title's links stay the keyboard and screen reader route to the
+     paper, so the image link is left out of both and is only a bigger
+     target for the pointer. */
+  function renderThumb(entry) {
+    var src = thumbs[thumbName(entry)];
+    if (!src) { return ""; }
+
+    var img = '<img src="' + escapeHtml(src) +
+      '" alt="" loading="lazy" decoding="async">';
+    var link = buildLinks(entry)[0];
+    return link
+      ? '<a class="pub-thumb" href="' + escapeHtml(link.href) +
+          '" tabindex="-1" aria-hidden="true">' + img + "</a>"
+      : '<div class="pub-thumb" aria-hidden="true">' + img + "</div>";
+  }
+
   /* ------------------------------ rendering ------------------------------ */
 
   function formatAuthors(raw) {
@@ -414,14 +459,19 @@
 
   function renderEntry(entry) {
     var authors = formatAuthors(entry.author);
+    var thumb = renderThumb(entry);
     return [
-      '<div class="publication-item" data-year="' + escapeHtml(entry.year || "") +
+      '<div class="publication-item' + (thumb ? " has-thumb" : "") +
+        '" data-year="' + escapeHtml(entry.year || "") +
         '" data-authors="' + escapeHtml(authors) +
         '" data-venue="' + escapeHtml(filterVenue(entry)) + '">',
+      thumb,
+      '<div class="pub-body">',
       '<p class="title">' + escapeHtml(entry.title || "") + "</p>",
       '<p class="authors">' + escapeHtml(authors) + "</p>",
       '<p class="venue">' + escapeHtml(displayVenue(entry)) + "</p>",
       '<p class="links">' + renderLinks(entry) + "</p>",
+      "</div>",
       "</div>"
     ].join("\n");
   }
@@ -596,7 +646,7 @@
 
     kept = dedupe(kept, dropped);
 
-    if (CONFIG.logDropped && dropped.length && window.console) {
+    if (CONFIG.logDropped && dropped.length && typeof console !== "undefined") {
       console.groupCollapsed("publications.js: kept " + kept.length +
         " of " + parsed.length + ", dropped " + dropped.length);
       if (console.table) { console.table(dropped); }
@@ -612,6 +662,7 @@
 
     var url = container.getAttribute("data-bib");
     if (!url) { return; }
+    readThumbs(container);
 
     fetch(url)
       .then(function (response) {
@@ -630,6 +681,17 @@
           "Google Scholar</a>.</p>";
         console.error("publications.js:", err);
       });
+  }
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = {
+      config: CONFIG,
+      process: process,
+      thumbName: thumbName,
+      arxivId: arxivId,
+      buildLinks: buildLinks
+    };
+    return;
   }
 
   if (document.readyState === "loading") {

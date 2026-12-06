@@ -1,0 +1,72 @@
+# Whenever references.bib changes, every paper on the publications page that
+# has no thumbnail gets one cropped from its Figure 1, committed to
+# images/publications. Papers that already have one are left alone.
+#
+# It pushes a commit to main when it adds images, so pull before your next
+# push. Run it by hand from the Actions tab to retry papers it missed.
+
+name: Publication thumbnails
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - documents/references.bib
+      - js/publications.js
+      - scripts/publication_entries.js
+      - scripts/publication_thumbnails.py
+      - .github/workflows/publication-thumbnails.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# Two bib pushes in a row would otherwise race to commit the same images.
+concurrency:
+  group: publication-thumbnails
+  cancel-in-progress: false
+
+jobs:
+  thumbnails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyMuPDF, Pillow, and NumPy
+        run: pip install pymupdf pillow numpy
+
+      - name: Make missing thumbnails
+        run: node scripts/publication_entries.js | python scripts/publication_thumbnails.py
+
+      - name: Commit them
+        id: commit
+        run: |
+          git add images/publications
+          if git diff --cached --quiet; then
+            echo "No new thumbnails."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add publication thumbnails"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with the workflow's own token may not start a Pages build,
+      # so ask for one. Harmless if the push already started it.
+      - name: Rebuild the site
+        if: steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
